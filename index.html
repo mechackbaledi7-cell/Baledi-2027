@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BALEDI 2027</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Logiciel de gestion scolaire BALEDI 2027. On y gère les comptes et rôles, les élèves, les classes, les notes et bulletins, les présences, les messages aux parents, les frais, la comptabilité et le portail parents. Interface mobile sobre, style tableau de bord.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--ink:#0A0F1E;--mu:#5B6475;--ac:#0E7490;--bd:#E8EBF0;--cd:#fff;--er:#B42318;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1E;--ink:#F1F5F9;--mu:#A8B2C4;--ac:#22D3EE;--bd:#243049;--cd:#131B2E;--er:#FDA29B}}
+:root[data-theme="dark"]{--bg:#0A0F1E;--ink:#F1F5F9;--mu:#A8B2C4;--ac:#22D3EE;--bd:#243049;--cd:#131B2E;--er:#FDA29B}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:22px;letter-spacing:-.03em}small,.mu{color:var(--mu);font-size:13px}
+.hd{display:flex;align-items:center;gap:10px;min-height:48px}.hm{flex:1}
+.bk,.gh{min-height:44px;min-width:44px;border:1px solid var(--bd);border-radius:22px;background:var(--cd);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 14px}
+.bk{font-size:24px;padding:0}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:6px 16px}.p{padding:16px;display:flex;flex-direction:column;gap:10px}
+.hero{background:#0A0F1E;color:#fff;border-radius:24px;padding:18px}.hero small{color:#A8B2C4}.hero b{display:block;font-size:36px;letter-spacing:-.04em;margin-top:4px}
+.st{display:flex;gap:10px}.sk{flex:1;background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px 12px}.sk b{display:block;font-size:22px;letter-spacing:-.03em}.sk span{font-size:12px;color:var(--mu)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tl{min-height:96px;border:1px solid var(--bd);border-radius:18px;background:var(--cd);color:var(--ink);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px}
+.ic{width:36px;height:36px;border-radius:12px;background:rgba(14,116,144,.12);color:var(--ac);display:flex;align-items:center;justify-content:center}
+.i{width:100%;min-height:48px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
+textarea.i{padding:12px;min-height:90px}
+.b{min-height:48px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:600;padding:0 18px}
+.b.a{background:var(--ac)}.b.s{min-height:40px;font-size:13px;padding:0 12px}
+.lbl{font-size:12px;font-weight:600;color:var(--mu);letter-spacing:.04em;text-transform:uppercase}
+.rw{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid var(--bd);padding:8px 0}.rw:first-child{border-top:0}
+.rw .m{flex:1;min-width:0}.t{font-size:14px;font-weight:600}.s{font-size:12px;color:var(--mu);margin-top:2px}
+.ch{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:rgba(14,116,144,.14);color:var(--ac);white-space:nowrap}
+.ch.ok{background:rgba(6,118,71,.14);color:#067647}.ch.no{background:rgba(180,35,24,.14);color:var(--er)}.ch.wa{background:rgba(180,83,9,.16);color:#B45309}
+.er{color:var(--er);font-size:13px;margin:0}.hint{color:var(--mu);font-size:14px;margin:0}
+.n{width:84px;min-height:44px;text-align:center}
+a.b{display:inline-flex;align-items:center;text-decoration:none}
+#app{padding-bottom:112px}
+.cd,.sk,.tl{box-shadow:0 1px 2px rgba(10,15,30,.05)}
+.hero{border-radius:26px;padding:20px 20px 14px;box-shadow:0 20px 40px -12px rgba(10,15,30,.45)}.hero b{font-size:42px;margin-bottom:8px}
+.cl{display:flex;justify-content:space-between;font-size:11px;color:#8A94A8;margin-top:6px}
+.av{width:38px;height:38px;border-radius:19px;background:rgba(14,116,144,.14);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.b{border-radius:16px;min-height:52px}.b.s{min-height:44px}
+.i{border-radius:14px}.i:focus{outline:2px solid var(--ac);outline-offset:1px}
+.rb{width:100%;background:none;border:0;border-top:1px solid var(--bd);color:inherit;font:inherit;text-align:left}
+.fn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;background:#0A0F1E;border-radius:32px;padding:8px;box-shadow:0 12px 28px rgba(10,15,30,.35);z-index:5}
+.fn button{width:52px;height:48px;border:0;border-radius:24px;background:transparent;color:#A8B2C4;display:flex;align-items:center;justify-content:center}
+.fn button.on{background:#22D3EE;color:#0A0F1E}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id),v=id=>(($(id)||{}).value||'').trim();
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),K='baledi2027',TD=()=>new Date().toISOString().slice(0,10);
+const CFG={apiKey:"AIzaSyDSH40AMd2zrCDYGGUemXfJ-bqyzQBVBD4",authDomain:"baledi-2027.firebaseapp.com",databaseURL:"https://baledi-2027-default-rtdb.firebaseio.com",projectId:"baledi-2027",storageBucket:"baledi-2027.firebasestorage.app",messagingSenderId:"660824093219",appId:"1:660824093219:web:72dbe05f2a82ea5cad3796"};
+firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.database();
+let DB={school:'',users:[],classes:[],students:[],grades:[],att:{},msgs:[],pays:[],exps:[],fee:0},LAST={};
+let S={u:null,sid:'',v:'home',cls:'',subj:'',lab:'',q:'',par:null,pd:null,mode:'',boot:true,busy:false,rc:null,pay:null,sms:null,err:''};
+const COL=['school','classes','students','grades','att','msgs','fee','pays','exps'],ar=x=>x?(Array.isArray(x)?x:Object.values(x)).filter(Boolean):[];
+const snap=()=>COL.forEach(k=>LAST[k]=JSON.stringify(DB[k]));
+const err=x=>{const c=x.code||'';return/wrong-password|invalid-credential|user-not-found/.test(c)?'E-mail ou mot de passe incorrect.':/email-already/.test(c)?'Cet e-mail est déjà utilisé.':/weak-password/.test(c)?'Mot de passe trop court (6 caractères minimum).':/invalid-email/.test(c)?'E-mail invalide.':/network/.test(c)?'Pas de connexion Internet.':/PERMISSION/i.test(c+x.message)?'Accès refusé.':'Erreur : '+(c||x.message)};
+async function pull(){const R=db.ref('schools/'+S.sid),d={};
+await Promise.all(COL.map(async k=>{try{d[k]=(await R.child(k=='school'?'name':k).once('value')).val()}catch(x){d[k]=null}}));
+DB={school:d.school||'',users:[],classes:ar(d.classes),students:ar(d.students),grades:ar(d.grades),att:d.att||{},msgs:ar(d.msgs),fee:d.fee||0,pays:ar(d.pays),exps:ar(d.exps)};
+if(S.u.role=='directeur'){try{const m=(await db.ref('members/'+S.sid).once('value')).val()||{};DB.users=Object.entries(m).map(([id,x])=>({id,n:x.name,role:x.role}))}catch(x){}}
+snap()}
+function save(){const ch={};COL.forEach(k=>{const j=JSON.stringify(DB[k]);if(j!==LAST[k]){LAST[k]=j;ch[k]=1;db.ref('schools/'+S.sid+'/'+(k=='school'?'name':k)).set(DB[k]).catch(()=>{S.err='Enregistrement refusé : droits ou réseau.';r()})}});pub(ch)}
+function pub(ch){const U={},P=s=>s.mat+'/'+s.code+'/',K2=k=>k.replace(/[.#$\[\]\/]/g,'_');
+DB.students.forEach(s=>{
+if(ch.students){U[P(s)+'n']=s.n;U[P(s)+'cl']=cn(s.c)}
+if(ch.grades){const o={};DB.grades.filter(g=>g.s==s.id).forEach(g=>{(o[K2(g.subj)]=o[K2(g.subj)]||[]).push(g.val)});for(const k in o)o[k]=Math.round(avg(o[k])*10)/10;U[P(s)+'notes']=Object.keys(o).length?o:null;U[P(s)+'moy']=sAvg(s)}
+if(ch.att)U[P(s)+'abs']=Object.entries(DB.att).filter(([k,x])=>k.endsWith('|'+s.id)&&x=='A').length;
+if(ch.pays||ch.fee)U[P(s)+'fin']={bal:Math.max(bal(s),0),pays:DB.pays.filter(p=>p.s==s.id).map(p=>({n:p.n,m:p.m,d:p.d,a:p.a}))}});
+if(Object.keys(U).length)db.ref('portal/'+S.sid).update(U).catch(()=>{})}
+const ROLES={directeur:'Directeur',secretaire:'Secrétaire',enseignant:'Enseignant',comptable:'Comptable'};
+const M=[['sec','Sécurité et rôles',['directeur'],'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4'],
+['eleves','Élèves',['directeur','secretaire'],'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 3a4 4 0 100 8 4 4 0 000-8'],
+['classes','Classes et horaires',['directeur','secretaire','enseignant'],'M3 6h18v15H3zM16 2v4M8 2v4M3 11h18'],
+['notes','Notes et bulletins',['directeur','enseignant'],'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6'],
+['pres','Présences',['directeur','secretaire','enseignant'],'M20 6L9 17l-5-5'],
+['msg','Messagerie et SMS',['directeur','secretaire'],'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z'],
+['frais','Frais et paiements',['directeur','comptable'],'M2 5h20v14H2zM2 10h20'],
+['compta','Comptabilité',['directeur','comptable'],'M3 3v18h18M7 15l4-4 3 3 5-6'],
+['portail','Portail parents',['directeur','secretaire'],'M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18']];
+const money=n=>Math.round(n).toLocaleString('fr-FR')+' $',fx=n=>n==null?'–':(Math.round(n*10)/10).toString().replace('.',',');
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const bal=s=>DB.fee-DB.pays.filter(p=>p.s==s.id).reduce((t,p)=>t+p.a,0);
+const cn=id=>(DB.classes.find(c=>c.id==id)||{n:'–'}).n;
+const sAvg=s=>avg(DB.grades.filter(g=>g.s==s.id).map(g=>g.val));
+const appr=a=>a==null?'':a>=16?'Excellent':a>=14?'Très bien':a>=12?'Bien':a>=10?'Passable':'Insuffisant';
+const opts=(l,sel,all)=>(all?`<option value="">${all}</option>`:'')+l.map(c=>`<option value="${c.id}" ${c.id==sel?'selected':''}>${e(c.n)}</option>`).join('');
+const errh=()=>S.err?`<p class="er" role="alert">${e(S.err)}</p>`:'';
+const go=async x=>{S.v=x;S.err='';S.rc=S.pay=S.sms=null;if(S.u)await pull();r()};
+const out=()=>{auth.signOut();S.u=null;S.par=null;S.pd=null;S.sid='';S.v='home';S.err='';S.mode='';r()};
+const svg=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+const fail=m=>{S.err=m;r()};
+const av=n=>`<div class="av">${e(String(n).split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div>`;
+const chart=()=>{const d=new Date(),ms=[],lb=[];for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,15);ms.push(x.toISOString().slice(0,7));lb.push(x.toLocaleDateString('fr-FR',{month:'short'}))}
+const vals=ms.map(m=>DB.pays.filter(p=>p.d.startsWith(m)).reduce((t,p)=>t+p.a,0)),mx=Math.max(...vals,1),pt=vals.map((y,i)=>[i*60,100-y/mx*80]),ln='M'+pt.map(p=>p.join(' ')).join('L');
+return`<svg viewBox="0 0 300 110" width="100%" height="96" style="overflow:visible;display:block" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".35"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient></defs><path d="${ln}L300 110L0 110Z" fill="url(#gg)"/><path d="${ln}" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="300" cy="${pt[5][1]}" r="5" fill="#0A0F1E" stroke="#22D3EE" stroke-width="2.5"/></svg><div class="cl">${lb.map(x=>`<span>${x}</span>`).join('')}</div>`};
+const nav=()=>{const al=['eleves','notes','pres','frais','classes'].filter(k=>M.find(m=>m[0]==k)[2].includes(S.u.role)).slice(0,3);return`<nav class="fn">${['home',...al].map(k=>{const m=M.find(x=>x[0]==k);return`<button aria-label="${k=='home'?'Accueil':m[1]}" class="${S.v==k?'on':''}" onclick="go('${k}')">${svg(k=='home'?'M3 11l9-8 9 8M5 10v10h14V10':m[3])}</button>`}).join('')}</nav>`};
+
+/* ---------- Connexion ---------- */
+function login(){
+if(S.mode=='new')return`<div class="hd"><div class="hm"><small>Bienvenue</small><h1>Créer mon école</h1></div></div>
+<div class="cd p"><input class="i" id="sn" placeholder="Nom de l’école"><input class="i" id="un" placeholder="Votre nom (directeur)"><input class="i" id="em" type="email" placeholder="Votre e-mail"><input class="i" id="pw" type="password" placeholder="Mot de passe (6 caractères minimum)"><button class="b" onclick="setup()">Créer et entrer</button><button class="b s" style="background:none;color:var(--ac)" onclick="S.mode='';S.err='';r()">J’ai déjà un compte</button>${errh()}</div>`;
+return`<div class="hd"><div class="hm"><small>BALEDI 2027</small><h1>Connexion</h1></div></div>
+<div class="cd p"><input class="i" id="em" type="email" placeholder="E-mail"><input class="i" id="pw" type="password" placeholder="Mot de passe"><button class="b" onclick="signin()">Se connecter</button><button class="b s" style="background:none;color:var(--ac)" onclick="S.mode='new';S.err='';r()">Créer mon école</button>${errh()}</div>
+<div class="cd p"><div class="lbl">Espace parents</div><input class="i" id="sc" placeholder="Code de l’école"><input class="i" id="mt" placeholder="Matricule de l’élève"><input class="i" id="cd" inputmode="numeric" placeholder="Code parent"><button class="b a" onclick="parentIn()">Voir mon enfant</button></div>`}
+async function setup(){const nm=v('sn'),un=v('un'),em=v('em'),pw=v('pw');if(!nm||!un||!em||pw.length<6)return fail('Remplissez tous les champs. Mot de passe : 6 caractères minimum.');
+S.busy=true;try{const sid=(nm.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')||'ecole').slice(0,14)+Math.floor(1000+Math.random()*9000);
+const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:sid+'|'+un});
+await db.ref('members/'+sid+'/'+c.user.uid).set({role:'directeur',name:un,email:em});S.sid=sid;await db.ref('schools/'+sid+'/name').set(nm);S.mode='';S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
+async function signin(){if(!v('em')||!v('pw'))return fail('Entrez e-mail et mot de passe.');S.busy=true;try{const c=await auth.signInWithEmailAndPassword(v('em'),v('pw'));S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
+async function boot(u){try{const sid=(u.displayName||'').split('|')[0],m=sid&&(await db.ref('members/'+sid+'/'+u.uid).once('value')).val();
+if(!m){S.err='Compte non rattaché à une école.';await auth.signOut();S.boot=false;return r()}
+S.sid=sid;S.u={id:u.uid,n:m.name,role:m.role};await pull();S.boot=false;r()}catch(x){S.err=err(x);S.boot=false;r()}}
+async function parentIn(){const sc=v('sc').toLowerCase(),m=v('mt'),c=v('cd');if(!sc||!m||!c)return fail('Remplissez les 3 champs.');
+try{const d=(await db.ref('portal/'+sc+'/'+m+'/'+c).once('value')).val();if(!d)return fail('Informations incorrectes.');S.pd=d;S.par=1;S.err='';r()}catch(x){fail(err(x))}}
+
+/* ---------- Modules ---------- */
+const V={
+home(){const t=TD(),at=Object.entries(DB.att).filter(([k])=>k.startsWith(t)),pp=at.filter(([,x])=>x!='A').length,dt=DB.fee?DB.students.filter(s=>bal(s)>0).length:0;
+return`<div class="hero"><small>Frais encaissés</small><b>${money(DB.pays.reduce((s,p)=>s+p.a,0))}</b>${chart()}</div>
+<div class="st"><div class="sk"><b>${DB.students.length}</b><span>Élèves</span></div><div class="sk"><b>${at.length?Math.round(pp/at.length*100)+' %':'–'}</b><span>Présence du jour</span></div><div class="sk"><b>${dt}</b><span>Impayés</span></div></div>
+<div class="cd"><div class="lbl" style="padding:12px 0 4px">À traiter</div><button class="rw rb" onclick="go('frais')"><span class="av">$</span><span class="m"><span class="t">Paiements en retard</span><br><span class="s">Voir les soldes des élèves</span></span><span class="ch ${dt?'no':'ok'}">${dt}</span></button><button class="rw rb" onclick="go('pres')"><span class="av">✓</span><span class="m"><span class="t">Appel du jour</span><br><span class="s">Présences de la classe</span></span><span class="ch ${at.length?'ok':'wa'}">${at.length?'Fait':'À faire'}</span></button></div>
+<div class="gr">${M.filter(m=>m[2].includes(S.u.role)).map(m=>`<button class="tl" onclick="go('${m[0]}')"><span class="ic">${svg(m[3])}</span>${m[1]}</button>`).join('')}</div>`},
+sec(){return`<div class="cd p"><div class="lbl">Nouvel utilisateur</div><input class="i" id="un" placeholder="Nom"><select class="i" id="ro">${Object.entries(ROLES).map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</select><input class="i" id="em" type="email" placeholder="E-mail"><input class="i" id="pw" type="password" placeholder="Mot de passe (6 caractères minimum)"><button class="b" onclick="addUser()">Ajouter</button>${errh()}</div>
+<div class="cd">${DB.users.map(u=>`<div class="rw">${av(u.n)}<div class="m"><div class="t">${e(u.n)}</div></div><span class="ch">${ROLES[u.role]}</span></div>`).join('')}</div>
+<p class="hint">Chaque rôle ne voit que ses modules. Chaque personne a son propre compte protégé. Les droits sont aussi appliqués par la base de données.</p>`},
+eleves(){return`${DB.classes.length?'':'<p class="hint">Créez d’abord une classe (module Classes).</p>'}<div class="cd p"><div class="lbl">Nouvelle inscription</div><input class="i" id="nm" placeholder="Nom complet de l’élève"><select class="i" id="cl">${opts(DB.classes)}</select><input class="i" id="ph" inputmode="tel" placeholder="Téléphone du parent (facultatif)"><button class="b" onclick="addStu()">Inscrire</button>${errh()}</div>
+<input class="i" placeholder="Rechercher un élève" value="${e(S.q)}" oninput="S.q=this.value;$('lst').innerHTML=lst()"><div class="cd" id="lst">${lst()}</div>`},
+classes(){return`<div class="cd p"><div class="lbl">Nouvelle classe</div><input class="i" id="cn" placeholder="Ex. 6e B"><button class="b" onclick="addCl()">Créer</button>${errh()}</div>
+${DB.classes.map(c=>`<div class="cd p"><div class="t">${e(c.n)} <span class="mu">· ${DB.students.filter(s=>s.c==c.id).length} élèves</span></div><textarea class="i" id="tt${c.id}" placeholder="Horaire : Lundi 08:00 Maths...">${e(c.tt||'')}</textarea><button class="b s" onclick="saveTT('${c.id}')">Enregistrer l’horaire</button></div>`).join('')}`},
+notes(){const l=DB.students.filter(s=>s.c==S.cls),rk=[...l].sort((a,b)=>(sAvg(b)??-1)-(sAvg(a)??-1));
+return`<div class="cd p"><select class="i" aria-label="Classe" onchange="S.cls=this.value;r()">${opts(DB.classes,S.cls,'Choisir une classe')}</select>
+${S.cls?`<input class="i" placeholder="Matière (ex. Mathématiques)" value="${e(S.subj)}" oninput="S.subj=this.value"><input class="i" placeholder="Évaluation (ex. Contrôle 1)" value="${e(S.lab)}" oninput="S.lab=this.value">`:''}${errh()}</div>
+${S.cls?`<div class="cd">${l.map(s=>{const g=DB.grades.find(x=>x.s==s.id&&x.subj==S.subj&&x.lab==S.lab);return`<div class="rw">${av(s.n)}<div class="m t">${e(s.n)}</div><input class="i n" id="g${s.id}" inputmode="decimal" placeholder="/20" value="${g?g.val:''}"></div>`}).join('')||'<p class="hint">Aucun élève dans cette classe.</p>'}</div><button class="b a" onclick="saveNotes()">Enregistrer les notes</button>
+<div class="lbl">Bulletin de la classe</div><div class="cd">${rk.map((s,i)=>`<div class="rw"><div class="m"><div class="t">${i+1}. ${e(s.n)}</div><div class="s">${appr(sAvg(s))||'Pas de note'}</div></div><span class="ch">${fx(sAvg(s))} / 20</span></div>`).join('')}</div>`:''}`},
+pres(){const l=DB.students.filter(s=>s.c==S.cls),L={P:['Présent','ok'],A:['Absent','no'],R:['Retard','wa']};
+return`<div class="cd p"><select class="i" aria-label="Classe" onchange="S.cls=this.value;r()">${opts(DB.classes,S.cls,'Choisir une classe')}</select><small>Appel du ${new Date().toLocaleDateString('fr-FR')} · touchez un élève pour changer son statut</small></div>
+${S.cls?`<div class="cd">${l.map(s=>{const k=DB.att[TD()+'|'+s.id]||'P',x=L[k];return`<div class="rw">${av(s.n)}<div class="m t">${e(s.n)}</div><button class="ch ${x[1]}" style="border:0;min-height:44px;font:inherit;font-weight:600" onclick="tg('${s.id}')">${x[0]}</button></div>`}).join('')}</div>`:''}`},
+msg(){return`<div class="cd p"><select class="i" id="mc" aria-label="Destinataires">${opts(DB.classes,'', 'Toute l’école')}</select><textarea class="i" id="mm" placeholder="Votre message aux parents"></textarea><button class="b" onclick="prep()">Préparer les SMS</button>${errh()}</div>
+${S.sms?`<div class="lbl">Touchez pour envoyer</div><div class="cd">${S.sms.map(s=>`<div class="rw"><div class="m"><div class="t">${e(s.n)}</div><div class="s">${e(s.ph)}</div></div><a class="b a s" href="sms:${encodeURIComponent(s.ph)}?body=${encodeURIComponent(S.smsT)}">SMS</a></div>`).join('')||'<p class="hint">Aucun numéro de parent enregistré.</p>'}</div>`:''}
+<div class="lbl">Historique</div><div class="cd">${DB.msgs.slice(-5).reverse().map(m=>`<div class="rw"><div class="m"><div class="t">${e(m.d)} · ${e(m.to)}</div><div class="s">${e(m.t)}</div></div></div>`).join('')||'<p class="hint">Aucun message.</p>'}</div>`},
+frais(){const rc=S.rc,ps=S.pay&&DB.students.find(s=>s.id==S.pay);
+return`<div class="cd p"><div class="lbl">Frais annuels par élève</div><input class="i" id="fe" inputmode="decimal" value="${DB.fee||''}" placeholder="Montant en $"><button class="b s" onclick="DB.fee=+v('fe')||0;save();r()">Enregistrer</button></div>
+${rc?`<div class="cd p"><div class="lbl">Reçu ${rc.n}</div><div class="t">${e(DB.school)}</div><div>${e(rc.nm)} · ${money(rc.a)}</div><div class="s">${e(rc.m)} · ${rc.d} · Reste à payer : ${money(rc.r)}</div><button class="b s" onclick="S.rc=null;r()">Fermer</button></div>`:''}
+${ps?`<div class="cd p"><div class="lbl">Encaisser · ${e(ps.n)}</div><input class="i" id="am" inputmode="decimal" placeholder="Montant"><select class="i" id="md"><option>Orange Money</option><option>M-Pesa</option><option>Airtel Money</option><option>Espèces</option></select><button class="b a" onclick="pay()">Valider le paiement</button>${errh()}</div>`:''}
+<div class="cd">${DB.students.map(s=>{const b=bal(s);return`<div class="rw">${av(s.n)}<div class="m"><div class="t">${e(s.n)}</div><div class="s">${cn(s.c)} · reste ${money(Math.max(b,0))}</div></div><button class="b s" onclick="S.pay='${s.id}';S.err='';r()">Encaisser</button></div>`}).join('')||'<p class="hint">Aucun élève.</p>'}</div>`},
+compta(){const rec=DB.pays.reduce((t,p)=>t+p.a,0),dep=DB.exps.reduce((t,p)=>t+p.a,0);
+return`<div class="st"><div class="sk"><b>${money(rec)}</b><span>Recettes</span></div><div class="sk"><b>${money(dep)}</b><span>Dépenses</span></div><div class="sk"><b>${money(rec-dep)}</b><span>Solde</span></div></div>
+<div class="cd p"><div class="lbl">Nouvelle dépense</div><input class="i" id="el" placeholder="Libellé"><input class="i" id="ea" inputmode="decimal" placeholder="Montant"><select class="i" id="ec"><option>Salaires</option><option>Fournitures</option><option>Électricité et eau</option><option>Entretien</option><option>Autre</option></select><button class="b" onclick="addExp()">Ajouter</button>${errh()}</div>
+<div class="cd">${DB.exps.slice().reverse().map(x=>`<div class="rw"><div class="m"><div class="t">${e(x.l)}</div><div class="s">${e(x.c)} · ${x.d}</div></div><span class="ch no">− ${money(x.a)}</span></div>`).join('')||'<p class="hint">Aucune dépense.</p>'}</div>`},
+portail(){return`<p class="hint">Code de l’école : <b>${e(S.sid)}</b>. Donnez à chaque parent ce code, le <b>matricule</b> et le <b>code parent</b> de son enfant. Il se connecte depuis l’écran d’accueil, rubrique « Espace parents ».</p>
+<div class="cd">${DB.students.map(s=>`<div class="rw">${av(s.n)}<div class="m"><div class="t">${e(s.n)}</div><div class="s">${cn(s.c)}</div></div><span class="ch">${s.mat} · ${s.code}</span></div>`).join('')||'<p class="hint">Aucun élève.</p>'}</div>`}
+};
+const lst=()=>{const q=S.q.toLowerCase();return DB.students.filter(s=>(s.n+s.mat).toLowerCase().includes(q)).map(s=>`<div class="rw">${av(s.n)}<div class="m"><div class="t">${e(s.n)}</div><div class="s">${cn(s.c)} · ${s.mat}</div></div></div>`).join('')||'<p class="hint">Aucun élève.</p>'};
+
+/* ---------- Actions ---------- */
+async function addUser(){const un=v('un'),em=v('em'),pw=v('pw');if(!un||!em||pw.length<6)return fail('Nom, e-mail et mot de passe (6 caractères minimum) obligatoires.');
+S.busy=true;let sec;try{sec=firebase.initializeApp(CFG,'sec'+Date.now());const c=await sec.auth().createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:S.sid+'|'+un});
+await db.ref('members/'+S.sid+'/'+c.user.uid).set({role:v('ro'),name:un,email:em});await sec.auth().signOut();S.err='';await pull()}catch(x){S.err=err(x)}
+try{await sec.delete()}catch(x){}S.busy=false;r()}
+function addStu(){if(!v('nm')||!v('cl'))return fail('Nom et classe obligatoires.');const n=DB.students.length+1;DB.students.push({id:uid(),n:v('nm'),c:v('cl'),ph:v('ph'),mat:'2026-'+String(n).padStart(4,'0'),code:String(100000+Math.floor(Math.random()*900000))});save();S.err='';r()}
+function addCl(){if(!v('cn'))return fail('Donnez un nom à la classe.');DB.classes.push({id:uid(),n:v('cn'),tt:''});save();S.err='';r()}
+function saveTT(id){DB.classes.find(c=>c.id==id).tt=v('tt'+id);save();r()}
+function saveNotes(){if(!S.subj||!S.lab)return fail('Indiquez la matière et l’évaluation.');
+DB.students.filter(s=>s.c==S.cls).forEach(s=>{const x=v('g'+s.id).replace(',','.');DB.grades=DB.grades.filter(g=>!(g.s==s.id&&g.subj==S.subj&&g.lab==S.lab));if(x!==''&&!isNaN(+x))DB.grades.push({s:s.id,subj:S.subj,lab:S.lab,val:Math.min(20,Math.max(0,+x))})});save();S.err='';r()}
+function tg(id){const k=TD()+'|'+id,c=DB.att[k]||'P';DB.att[k]={P:'A',A:'R',R:'P'}[c];save();r()}
+function prep(){const t=v('mm');if(!t)return fail('Écrivez un message.');const c=v('mc');S.sms=DB.students.filter(s=>(!c||s.c==c)&&s.ph);S.smsT=t;DB.msgs.push({d:TD(),to:c?cn(c):'Toute l’école',t});save();S.err='';r()}
+function pay(){const a=+v('am').replace(',','.'),s=DB.students.find(x=>x.id==S.pay);if(!(a>0))return fail('Entrez un montant valide.');
+const p={id:uid(),s:s.id,a,m:v('md'),d:TD(),n:'R-'+String(DB.pays.length+1).padStart(5,'0')};DB.pays.push(p);save();S.rc={...p,nm:s.n,r:Math.max(bal(s),0)};S.pay=null;S.err='';r()}
+function addExp(){const a=+v('ea').replace(',','.');if(!v('el')||!(a>0))return fail('Libellé et montant obligatoires.');DB.exps.push({l:v('el'),a,c:v('ec'),d:TD()});save();S.err='';r()}
+
+/* ---------- Portail parent ---------- */
+function parent(){const d=S.pd,f=d.fin;
+return`<div class="hd"><div class="hm"><small>Espace parents</small><h1>${e(d.n)}</h1></div><button class="gh" onclick="out()">Quitter</button></div>
+<div class="hero"><small>Reste à payer</small><b>${f?money(f.bal):'–'}</b></div>
+<div class="st"><div class="sk"><b>${e(d.cl)}</b><span>Classe</span></div><div class="sk"><b>${fx(d.moy==null?null:d.moy)}</b><span>Moyenne /20</span></div><div class="sk"><b>${d.abs||0}</b><span>Absences</span></div></div>
+<div class="lbl">Notes par matière</div><div class="cd">${Object.entries(d.notes||{}).map(([m,x])=>`<div class="rw"><div class="m t">${e(m)}</div><span class="ch">${fx(x)} / 20</span></div>`).join('')||'<p class="hint">Pas encore de notes.</p>'}</div>
+<div class="lbl">Paiements</div><div class="cd">${Object.values((f&&f.pays)||{}).map(p=>`<div class="rw"><div class="m"><div class="t">${e(p.n)}</div><div class="s">${e(p.m)} · ${e(p.d)}</div></div><span class="ch ok">${money(p.a)}</span></div>`).join('')||'<p class="hint">Aucun paiement.</p>'}</div>`}
+
+function head(){return`<div class="hd">${S.v!='home'?`<button class="bk" aria-label="Retour" onclick="go('home')">‹</button>`:''}<div class="hm"><small>${e(DB.school)} · ${ROLES[S.u.role]}</small><h1>${S.v=='home'?'Tableau de bord':M.find(m=>m[0]==S.v)[1]}</h1></div><button class="gh" onclick="out()">Quitter</button></div>`}
+function r(){const a=$('app');if(S.par){a.innerHTML=parent();return}
+if(S.boot){a.innerHTML='<p class="hint" style="text-align:center;padding:80px 0">Chargement…</p>';return}
+if(!S.u){a.innerHTML=login();return}
+const m=M.find(x=>x[0]==S.v);if(m&&!m[2].includes(S.u.role))S.v='home';
+a.innerHTML=head()+(V[S.v]||V.home)()+nav()}
+r();
+auth.onAuthStateChanged(u=>{if(S.busy)return;if(u&&!S.u)boot(u);else{S.boot=false;r()}});
+</script>
+</body>
+</html>
