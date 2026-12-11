@@ -116,9 +116,15 @@ return`<div class="hd"><div class="hm"><small>BALEDI 2027</small><h1>Connexion</
 <div class="cd p"><input class="i" id="em" type="email" placeholder="E-mail"><input class="i" id="pw" type="password" placeholder="Mot de passe"><button class="b" onclick="signin()">Se connecter</button><button class="b s" style="background:none;color:var(--ac)" onclick="S.mode='new';S.err='';r()">Créer mon école</button>${errh()}</div>
 <div class="cd p"><div class="lbl">Espace parents</div><input class="i" id="sc" placeholder="Code de l’école"><input class="i" id="mt" placeholder="Matricule de l’élève"><input class="i" id="cd" inputmode="numeric" placeholder="Code parent"><button class="b a" onclick="parentIn()">Voir mon enfant</button></div>`}
 async function setup(){const nm=v('sn'),un=v('un'),em=v('em'),pw=v('pw');if(!nm||!un||!em||pw.length<6)return fail('Remplissez tous les champs. Mot de passe : 6 caractères minimum.');
-S.busy=true;try{const sid=(nm.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')||'ecole').slice(0,14)+Math.floor(1000+Math.random()*9000);
-const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:sid+'|'+un});
-await db.ref('members/'+sid+'/'+c.user.uid).set({role:'directeur',name:un,email:em});S.sid=sid;await db.ref('schools/'+sid+'/name').set(nm);S.mode='';S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
+S.busy=true;let st='compte';try{let u;
+try{u=(await auth.createUserWithEmailAndPassword(em,pw)).user}catch(x){if(!/email-already/.test(x.code||''))throw x;st='connexion';u=(await auth.signInWithEmailAndPassword(em,pw)).user;st='compte'}
+const old=(u.displayName||'').split('|')[0];
+if(old&&(await db.ref('members/'+old+'/'+u.uid).once('value')).val()){S.mode='';S.err='';await boot(u);S.busy=false;return}
+st='école';const sid=(nm.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')||'ecole').slice(0,14)+Math.floor(1000+Math.random()*9000);
+await u.updateProfile({displayName:sid+'|'+un});
+st='droits';await db.ref('members/'+sid+'/'+u.uid).set({role:'directeur',name:un,email:em});
+st='nom';S.sid=sid;await db.ref('schools/'+sid+'/name').set(nm);S.mode='';S.err='';await boot(u)}
+catch(x){S.err=st=='connexion'?'Cet e-mail existe déjà avec un autre mot de passe. Utilisez le même mot de passe qu’avant, ou un autre e-mail.':err(x)+' ['+st+']';r()}S.busy=false}
 async function signin(){if(!v('em')||!v('pw'))return fail('Entrez e-mail et mot de passe.');S.busy=true;try{const c=await auth.signInWithEmailAndPassword(v('em'),v('pw'));S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
 async function boot(u){try{const sid=(u.displayName||'').split('|')[0],m=sid&&(await db.ref('members/'+sid+'/'+u.uid).once('value')).val();
 if(!m){S.err='Compte non rattaché à une école.';await auth.signOut();S.boot=false;return r()}
