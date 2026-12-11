@@ -196,6 +196,7 @@ if(!S.u){a.innerHTML=login();return}
 const m=M.find(x=>x[0]==S.v);if(m&&!m[2].includes(S.u.role))S.v='home';
 a.innerHTML=head()+(V[S.v]||V.home)()+nav()}
 r();
+setTimeout(()=>{if(S.boot){S.boot=false;r()}},4000);
 auth.onAuthStateChanged(u=>{if(S.busy)return;if(u&&!S.u)boot(u);else{S.boot=false;r()}});
 </script>
 </body>
