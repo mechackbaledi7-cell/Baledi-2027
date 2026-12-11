@@ -57,18 +57,22 @@ a.b{display:inline-flex;align-items:center;text-decoration:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+window.addEventListener('error',ev=>{const a=document.getElementById('app');if(a)a.insertAdjacentHTML('afterbegin','<p style="color:#B42318;font-size:12px">Erreur : '+String(ev.message).replace(/</g,'')+'</p>')});
 const $=id=>document.getElementById(id),v=id=>(($(id)||{}).value||'').trim();
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9),K='baledi2027',TD=()=>new Date().toISOString().slice(0,10);
 const CFG={apiKey:"AIzaSyDSH40AMd2zrCDYGGUemXfJ-bqyzQBVBD4",authDomain:"baledi-2027.firebaseapp.com",databaseURL:"https://baledi-2027-default-rtdb.firebaseio.com",projectId:"baledi-2027",storageBucket:"baledi-2027.firebasestorage.app",messagingSenderId:"660824093219",appId:"1:660824093219:web:72dbe05f2a82ea5cad3796"};
+try{firebase.database.INTERNAL.forceLongPolling()}catch(x){}
 firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.database();
 let DB={school:'',users:[],classes:[],students:[],grades:[],att:{},msgs:[],pays:[],exps:[],fee:0},LAST={};
 let S={u:null,sid:'',v:'home',cls:'',subj:'',lab:'',q:'',par:null,pd:null,mode:'',boot:true,busy:false,rc:null,pay:null,sms:null,err:''};
 const COL=['school','classes','students','grades','att','msgs','fee','pays','exps'],ar=x=>x?(Array.isArray(x)?x:Object.values(x)).filter(Boolean):[];
+const T=(p,ms=15000)=>Promise.race([Promise.resolve(p),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),ms))]);
+const wait=t=>{if(!$('bz'))$('app').insertAdjacentHTML('afterbegin','<p class="hint" id="bz" role="status" style="font-weight:600"></p>');$('bz').textContent=t};
 const snap=()=>COL.forEach(k=>LAST[k]=JSON.stringify(DB[k]));
-const err=x=>{const c=x.code||'';return/wrong-password|invalid-credential|user-not-found/.test(c)?'E-mail ou mot de passe incorrect.':/email-already/.test(c)?'Cet e-mail est déjà utilisé.':/weak-password/.test(c)?'Mot de passe trop court (6 caractères minimum).':/invalid-email/.test(c)?'E-mail invalide.':/network/.test(c)?'Pas de connexion Internet.':/PERMISSION/i.test(c+x.message)?'Accès refusé.':'Erreur : '+(c||x.message)};
+const err=x=>{const c=x.code||'';return/wrong-password|invalid-credential|user-not-found/.test(c)?'E-mail ou mot de passe incorrect.':/email-already/.test(c)?'Cet e-mail est déjà utilisé.':/weak-password/.test(c)?'Mot de passe trop court (6 caractères minimum).':/invalid-email/.test(c)?'E-mail invalide.':/timeout/.test(c)?'Connexion trop lente ou bloquée. Réessayez dans un instant.':/network/.test(c)?'Pas de connexion Internet.':/PERMISSION/i.test(c+x.message)?'Accès refusé.':'Erreur : '+(c||x.message)};
 async function pull(){const R=db.ref('schools/'+S.sid),d={};
-await Promise.all(COL.map(async k=>{try{d[k]=(await R.child(k=='school'?'name':k).once('value')).val()}catch(x){d[k]=null}}));
+await Promise.all(COL.map(async k=>{try{d[k]=(await T(R.child(k=='school'?'name':k).once('value'))).val()}catch(x){d[k]=null}}));
 DB={school:d.school||'',users:[],classes:ar(d.classes),students:ar(d.students),grades:ar(d.grades),att:d.att||{},msgs:ar(d.msgs),fee:d.fee||0,pays:ar(d.pays),exps:ar(d.exps)};
 if(S.u.role=='directeur'){try{const m=(await db.ref('members/'+S.sid).once('value')).val()||{};DB.users=Object.entries(m).map(([id,x])=>({id,n:x.name,role:x.role}))}catch(x){}}
 snap()}
@@ -116,17 +120,17 @@ return`<div class="hd"><div class="hm"><small>BALEDI 2027</small><h1>Connexion</
 <div class="cd p"><input class="i" id="em" type="email" placeholder="E-mail"><input class="i" id="pw" type="password" placeholder="Mot de passe"><button class="b" onclick="signin()">Se connecter</button><button class="b s" style="background:none;color:var(--ac)" onclick="S.mode='new';S.err='';r()">Créer mon école</button>${errh()}</div>
 <div class="cd p"><div class="lbl">Espace parents</div><input class="i" id="sc" placeholder="Code de l’école"><input class="i" id="mt" placeholder="Matricule de l’élève"><input class="i" id="cd" inputmode="numeric" placeholder="Code parent"><button class="b a" onclick="parentIn()">Voir mon enfant</button></div>`}
 async function setup(){const nm=v('sn'),un=v('un'),em=v('em'),pw=v('pw');if(!nm||!un||!em||pw.length<6)return fail('Remplissez tous les champs. Mot de passe : 6 caractères minimum.');
-S.busy=true;let st='compte';try{let u;
-try{u=(await auth.createUserWithEmailAndPassword(em,pw)).user}catch(x){if(!/email-already/.test(x.code||''))throw x;st='connexion';u=(await auth.signInWithEmailAndPassword(em,pw)).user;st='compte'}
+S.busy=true;let st='compte';try{let u;wait('Création du compte…');
+try{u=(await T(auth.createUserWithEmailAndPassword(em,pw))).user}catch(x){if(!/email-already/.test(x.code||''))throw x;st='connexion';u=(await T(auth.signInWithEmailAndPassword(em,pw))).user;st='compte'}
 const old=(u.displayName||'').split('|')[0];
-if(old&&(await db.ref('members/'+old+'/'+u.uid).once('value')).val()){S.mode='';S.err='';await boot(u);S.busy=false;return}
+if(old&&(await T(db.ref('members/'+old+'/'+u.uid).once('value'))).val()){S.mode='';S.err='';await boot(u);S.busy=false;return}
 st='école';const sid=(nm.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')||'ecole').slice(0,14)+Math.floor(1000+Math.random()*9000);
-await u.updateProfile({displayName:sid+'|'+un});
-st='droits';await db.ref('members/'+sid+'/'+u.uid).set({role:'directeur',name:un,email:em});
-st='nom';S.sid=sid;await db.ref('schools/'+sid+'/name').set(nm);S.mode='';S.err='';await boot(u)}
+await T(u.updateProfile({displayName:sid+'|'+un}));
+st='droits';wait('Création de l’école…');await T(db.ref('members/'+sid+'/'+u.uid).set({role:'directeur',name:un,email:em}),20000);
+st='nom';S.sid=sid;await T(db.ref('schools/'+sid+'/name').set(nm),20000);S.mode='';S.err='';wait('Ouverture…');await boot(u)}
 catch(x){S.err=st=='connexion'?'Cet e-mail existe déjà avec un autre mot de passe. Utilisez le même mot de passe qu’avant, ou un autre e-mail.':err(x)+' ['+st+']';r()}S.busy=false}
-async function signin(){if(!v('em')||!v('pw'))return fail('Entrez e-mail et mot de passe.');S.busy=true;try{const c=await auth.signInWithEmailAndPassword(v('em'),v('pw'));S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
-async function boot(u){try{const sid=(u.displayName||'').split('|')[0],m=sid&&(await db.ref('members/'+sid+'/'+u.uid).once('value')).val();
+async function signin(){if(!v('em')||!v('pw'))return fail('Entrez e-mail et mot de passe.');S.busy=true;try{wait('Connexion…');const c=await T(auth.signInWithEmailAndPassword(v('em'),v('pw')));S.err='';await boot(c.user)}catch(x){S.err=err(x);r()}S.busy=false}
+async function boot(u){try{const sid=(u.displayName||'').split('|')[0],m=sid&&(await T(db.ref('members/'+sid+'/'+u.uid).once('value'))).val();
 if(!m){S.err='Compte non rattaché à une école.';await auth.signOut();S.boot=false;return r()}
 S.sid=sid;S.u={id:u.uid,n:m.name,role:m.role};await pull();S.boot=false;r()}catch(x){S.err=err(x);S.boot=false;r()}}
 async function parentIn(){const sc=v('sc').toLowerCase(),m=v('mt'),c=v('cd');if(!sc||!m||!c)return fail('Remplissez les 3 champs.');
